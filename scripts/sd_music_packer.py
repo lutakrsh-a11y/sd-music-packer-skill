@@ -1,6 +1,7 @@
 import argparse
 import concurrent.futures
 import gc
+import json
 import os
 import re
 import shutil
@@ -1483,9 +1484,25 @@ def run_flush_staged(mtp: MTPStorage | None = None) -> bool:
             mtp.close()
 
 
+def load_preset_config(config_path: str) -> None:
+    global CATEGORIES, category_counts, MIN_VIEW_COUNT, TARGET_MAX_FREE_KB, MAX_PER_ARTIST
+    cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    if "categories" in cfg and isinstance(cfg["categories"], dict):
+        CATEGORIES = cfg["categories"]
+        category_counts = {cat: 0 for cat in CATEGORIES}
+    if "min_view_count" in cfg:
+        MIN_VIEW_COUNT = int(cfg["min_view_count"])
+    if "target_max_free_mb" in cfg:
+        TARGET_MAX_FREE_KB = int(cfg["target_max_free_mb"]) * 1024
+    if "max_per_artist" in cfg:
+        MAX_PER_ARTIST = int(cfg["max_per_artist"])
+
+
 def main() -> int:
-    global total_loaded, COOKIE_FILE
+    global total_loaded, COOKIE_FILE, TARGET_MAX_FREE_KB
     parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=str, default="", help="Optional JSON preset config (e.g. presets/global_pop.json)")
+    parser.add_argument("--stop-free-mb", type=int, default=0, help="Override stop threshold in MB (default: 20)")
     parser.add_argument("--stage-local", action="store_true", help="Download & convert to local staging folder without MTP")
     parser.add_argument("--budget-mb", type=int, default=3311, help="Max MB to stage locally")
     parser.add_argument("--flush-staged", action="store_true", help="Cut-paste staged MP3s onto SD card via MTP")
@@ -1494,13 +1511,18 @@ def main() -> int:
     parser.add_argument("--cookies", type=str, default="", help="Optional path to Netscape cookies.txt")
     args = parser.parse_args()
 
+    if args.config:
+        load_preset_config(args.config)
+    if args.stop_free_mb > 0:
+        TARGET_MAX_FREE_KB = args.stop_free_mb * 1024
+
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     if args.cookies:
         COOKIE_FILE = Path(args.cookies)
     refresh_cookies(args.firefox_profile)
     load_downloaded_ids()
     log(f"Loaded {len(seen_ids)} existing IDs from {DOWNLOADED_IDS_FILE.name}")
-    log(f"Cookies active: {COOKIE_FILE.exists()} | Workers: {MAX_WORKERS}")
+    log(f"Categories: {list(CATEGORIES.keys())} | Cookies active: {COOKIE_FILE.exists()} | Workers: {MAX_WORKERS}")
 
     if args.stage_local:
         return run_stage_local(args.budget_mb)

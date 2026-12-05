@@ -1,0 +1,64 @@
+{
+  "min_view_count": 1000000,
+  "target_max_free_mb": 20,
+  "max_per_artist": 20,
+  "categories": {
+    "Pop_Hits": {
+      "ratio": 0.35,
+      "curated_songs": [
+        "Blinding Lights The Weeknd",
+        "As It Was Harry Styles",
+        "Flowers Miley Cyrus",
+        "Cruel Summer Taylor Swift",
+        "Levitating Dua Lipa",
+        "Espresso Sabrina Carpenter",
+        "Birds of a Feather Billie Eilish",
+        "Die With A Smile Lady Gaga Bruno Mars"
+      ],
+      "queries": [
+        "most viewed english pop hits youtube",
+        "top billboard pop songs 2023 2024 2025",
+        "feel good pop road trip songs"
+      ]
+    },
+    "Chill_Indie": {
+      "ratio": 0.25,
+      "curated_songs": [
+        "Sweater Weather The Neighbourhood",
+        "Apocalypse Cigarettes After Sex",
+        "Heat Waves Glass Animals",
+        "Riptide Vance Joy"
+      ],
+      "queries": [
+        "chill indie pop acoustic songs youtube",
+        "aesthetic indie road trip songs"
+      ]
+    },
+    "Workout_Dance": {
+      "ratio": 0.2,
+      "curated_songs": [
+        "Titanium David Guetta Sia",
+        "Wake Me Up Avicii",
+        "Closer The Chainsmokers Halsey",
+        "Don t Start Now Dua Lipa"
+      ],
+      "queries": [
+        "upbeat edm dance pop workout hits",
+        "most viewed dance pop hits youtube"
+      ]
+    },
+    "Throwback_90s_00s": {
+      "ratio": 0.2,
+      "curated_songs": [
+        "Mr Brightside The Killers",
+        "Yellow Coldplay",
+        "Complicated Avril Lavigne",
+        "Viva La Vida Coldplay"
+      ],
+      "queries": [
+        "2000s pop rock classic hits youtube",
+        "90s evergreen pop hits most viewed"
+      ]
+    }
+  }
+}

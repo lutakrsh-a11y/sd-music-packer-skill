@@ -12,7 +12,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/lutakrsh-a11y/sd-music-packer-skill?style=flat-square)](https://github.com/lutakrsh-a11y/sd-music-packer-skill/stargazers)
 
-[Quick Start](#1-minute-quick-start) • [Architecture](#pipeline-architecture) • [Agent Skill Setup](#using-as-an-ai-agent-skill) • [Benchmark](#verified-benchmark-run) • [Contributing](./CONTRIBUTING.md)
+[Quick Start](#1-minute-quick-start) • [Architecture](#pipeline-architecture) • [Presets & Config](#custom-playlists---config) • [Agent Skill Setup](#using-as-an-ai-agent-skill) • [Contributing](./CONTRIBUTING.md)
+
+<br/>
+
+<img src="./assets/demo.svg" alt="SD Music Packer Demo" width="880"/>
 
 </div>
 
@@ -75,18 +79,35 @@ pip install -r requirements.txt
 ```
 
 ```bash
-# 1. Direct MTP packing (auto-flushes staged files, stops at 10-20 MB free)
-python -u scripts/sd_music_packer.py --phone "<PhoneName>"
+# 1. Global English / Pop / Indie / Workout preset
+python -u scripts/sd_music_packer.py --config presets/global_pop.json --phone "<PhoneName>"
 
-# 2. Offline staging while phone is unplugged (e.g., 380 MB budget)
-python -u scripts/sd_music_packer.py --stage-local --budget-mb 380
+# 2. Indian Gen-Z Viral + Regional preset
+python -u scripts/sd_music_packer.py --config presets/india_genz.json --phone "<PhoneName>"
 
-# 3. Cut-paste staged tracks to SD card when phone reconnects
+# 3. Offline staging while phone is unplugged (e.g., 380 MB budget)
+python -u scripts/sd_music_packer.py --config presets/global_pop.json --stage-local --budget-mb 380
+
+# 4. Cut-paste staged tracks to SD card when phone reconnects
 python -u scripts/sd_music_packer.py --phone "<PhoneName>" --flush-staged
 
-# 4. Zero-delay 2-phase research-then-blast stager
+# 5. Zero-delay 2-phase research-then-blast stager
 python -u scripts/fast_insta_stage.py --budget-mb 380
 ```
+
+### Custom Playlists (`--config`)
+Pass any JSON file to pack custom folders, ratios, view-count gates, and free-space buffers:
+```json
+{
+  "min_view_count": 1000000,
+  "target_max_free_mb": 20,
+  "categories": {
+    "Pop_Hits": { "ratio": 0.50, "curated_songs": ["..."], "queries": ["..."] },
+    "Chill_Indie": { "ratio": 0.50, "curated_songs": ["..."], "queries": ["..."] }
+  }
+}
+```
+Included presets: [`presets/global_pop.json`](./presets/global_pop.json) and [`presets/india_genz.json`](./presets/india_genz.json).
 
 ### Example Output
 ```text

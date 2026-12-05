@@ -65,7 +65,7 @@ Channel reuploads cause the same song to appear under different video IDs and ti
 Use [scripts/sd_music_packer.py](./scripts/sd_music_packer.py) and [scripts/fast_insta_stage.py](./scripts/fast_insta_stage.py):
 
 - **Direct MTP Packing (`sd_music_packer.py`):**
-  Runs 6 parallel download/FFmpeg workers (`MAX_WORKERS = 6`), serializes MTP writes under `mtp_lock` with a persistent PowerShell COM bridge (recycled every 25 calls, 45s timeout, 3 retries), deletes each temp file immediately (`os.remove()`), runs `gc.collect()` periodically, and halts when free space reaches `<= 20 MB` (`TARGET_MAX_FREE_KB = 20480`).
+  Pass `--config presets/global_pop.json` or any custom JSON category/ratio config (or `--config presets/india_genz.json`). Runs 6 parallel download/FFmpeg workers (`MAX_WORKERS = 6`), serializes MTP writes under `mtp_lock` with a persistent PowerShell COM bridge (recycled every 25 calls, 45s timeout, 3 retries), deletes each temp file immediately (`os.remove()`), runs `gc.collect()` periodically, and halts when free space reaches `--stop-free-mb` (default `20` MB, `TARGET_MAX_FREE_KB = 20480`).
 - **Offline Local Staging (`--stage-local --budget-mb <MB>`):**
   When the user unplugs the phone, download and encode up to `last_sd_free_mb - 15` into `staging\Music\<Category>\` without touching MTP.
 - **Zero-Delay Two-Phase Staging (`fast_insta_stage.py`):**
