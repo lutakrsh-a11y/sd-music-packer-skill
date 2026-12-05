@@ -38,14 +38,14 @@ Loading hundreds of songs onto a phone's SD card for a keypad/feature phone usua
 
 ```mermaid
 flowchart LR
-    A[Curated Lists + Discovery Queries] --> B[Pre-Filter Flat Results<br/>duration, blocklist, dedup]
-    B --> C[Full Metadata Gate<br/>1M+ views, likes, ratio]
-    C --> D[Parallel Download + FFmpeg<br/>128k CBR, 44.1kHz, no art, ID3v2.3]
-    D --> E{Target Mode}
-    E -->|Phone Connected| F[Persistent MTP Bridge<br/>45s timeout + COM recycle]
-    E -->|Phone Unplugged| G[Local SSD Staging<br/>target MB budget]
-    G -->|Reconnect| F
-    F --> H[Verify + os.remove<br/>Stop at 10-20 MB Free]
+    A["Curated Lists and Discovery"] --> B["Pre-Filter Flat Results"]
+    B --> C["Metadata Gate (1M+ Views)"]
+    C --> D["Parallel Download + FFmpeg 128k CBR"]
+    D --> E{"Target Mode"}
+    E -->|"Phone Connected"| F["Persistent MTP Bridge (45s Timeout)"]
+    E -->|"Phone Unplugged"| G["Local SSD Staging (Target MB)"]
+    G -->|"Reconnect"| F
+    F --> H["Verify + Delete Temp (Stop at 10-20 MB Free)"]
 ```
 
 ---
