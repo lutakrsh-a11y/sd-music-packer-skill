@@ -1,0 +1,19 @@
+# Ignore credentials, browser cookies, logs, audio binaries, and scratch state
+cookies.txt
+cookies_*.txt
+*.sqlite
+tmp/
+tmp_insta/
+staging/
+*.mp3
+*.m4a
+*.webm
+*.opus
+*.part
+packer.log
+downloaded_ids.txt
+sd_snapshot.txt
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
